@@ -253,6 +253,19 @@
     } catch (x) { if (x.message !== 'signed-out') say(errText(x), true); }
   });
 
+  /* ---------- coming back from the confirmation email ---------- */
+  const back = new URLSearchParams(location.hash.slice(1));
+  if (back.get('access_token')) {
+    keep({ access_token: back.get('access_token'), refresh_token: back.get('refresh_token'), expires_at: Date.now() + (+back.get('expires_in') || 3600) * 1000, email: '' });
+    history.replaceState(null, '', location.pathname);
+    setTimeout(() => say('המייל אושר. ברוכים הבאים!'), 0);
+  } else if (back.get('error')) {
+    history.replaceState(null, '', location.pathname);
+    setTimeout(() => say(back.get('error_code') === 'otp_expired'
+      ? 'הקישור שבמייל כבר שומש או שפג תוקפו. אם כבר לחצתם עליו פעם אחת, המייל מאושר: פשוט היכנסו עם האימייל והסיסמה.'
+      : 'משהו השתבש בקישור שבמייל. נסו להיכנס עם האימייל והסיסמה.', true), 0);
+  }
+
   /* ---------- start ---------- */
   async function start() {
     if (!(await token())) { show('login'); return; }
