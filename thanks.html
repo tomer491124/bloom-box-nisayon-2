@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תודה | Bloom &amp; Box</title>
+<meta name="description" content="ההזמנה התקבלה.">
+<meta property="og:title" content="תודה | Bloom &amp; Box">
+<meta property="og:description" content="ההזמנה התקבלה.">
+<meta property="og:image" content="img/hero/h1.webp">
+<meta name="theme-color" content="#0F2019">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script>try{const a=JSON.parse(localStorage.getItem('bb-a11y')||'{}'),h=document.documentElement;if(a.text===110||a.text===125)h.classList.add('a11y-text-'+a.text);['contrast','links','font','still'].forEach(k=>{if(a[k])h.classList.add('a11y-'+k)})}catch(e){}</script>
+<script>
+/* page-to-page: the product photo you clicked grows into place on the product page, and flies back on the way out */
+(() => {
+  const isProduct = u => u.pathname.endsWith('/product.html') || u.pathname.endsWith('product.html');
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+    const to = new URL(e.activation.entry.url);
+    if (isProduct(location) || !isProduct(to)) return;
+    const img = document.querySelector('[data-vt="' + to.hash.slice(1) + '"]');
+    if (img) img.style.viewTransitionName = 'product-img';
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+    const from = new URL(navigation.activation.from.url);
+    if (!isProduct(from) || isProduct(location)) return;
+    const img = document.querySelector('[data-vt="' + from.hash.slice(1) + '"]');
+    if (!img) return;
+    const card = img.closest('[data-unfold]'); if (card) { card.style.transition = 'none'; card.classList.add('is-in'); }
+    img.style.viewTransitionName = 'product-img';
+    e.viewTransition.finished.finally(() => { img.style.viewTransitionName = ''; if (card) card.style.transition = ''; });
+  });
+})();
+</script>
+</head>
+<body data-page="thanks">
+<a class="skip" href="#main">דילוג לתוכן המרכזי</a>
+<header class="hdr" data-hdr>
+  <div class="hdr__in">
+    <a class="bb-logo" href="index.html" dir="ltr" aria-label="Bloom &amp; Box, לדף הבית"><svg class="bb-mark" viewBox="0 0 64 72" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bbGh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9CF73"></stop><stop offset="0.5" stop-color="#D4AF37"></stop><stop offset="1" stop-color="#B8941F"></stop></linearGradient>
+          </defs>
+          <path class="bb-halo" d="M19 13A13 13 0 0 1 45 13" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="0.6 1.8" stroke-linecap="round"></path>
+          <g class="bb-sway bb-sway-c">
+            <path class="bb-ln" d="M32 38C32 30 32 21 32 13.5" stroke="#3F5A48" stroke-width="0.95" style="animation-delay: .9s"></path>
+            <path class="bb-ln" d="M32 31C28.5 31.2 25.5 30 24 27.5C27.5 27 30.5 28.5 32 31ZM31.3 30.5L25.5 28" stroke="#3F5A48" stroke-width="0.85" style="animation-delay: 1.2s"></path>
+            <path class="bb-ln" d="M32 26.5C35.5 26.7 38.5 25.5 40 23C36.5 22.5 33.5 24 32 26.5ZM32.7 26L38.5 23.5" stroke="#3F5A48" stroke-width="0.85" style="animation-delay: 1.3s"></path>
+            <path class="bb-ln" d="M32 13.5C29.5 10.5 29.5 6 32 3C34.5 6 34.5 10.5 32 13.5ZM32 12.5V5" stroke="url(#bbGh)" stroke-width="0.9" style="animation-delay: 1.5s"></path>
+            <path class="bb-ln" d="M32 13.5C27.5 12.5 25 9 25.5 5C28.5 6.5 31 9.5 32 13.5ZM32 13.5C36.5 12.5 39 9 38.5 5C35.5 6.5 33 9.5 32 13.5Z" stroke="url(#bbGh)" stroke-width="0.9" style="animation-delay: 1.65s"></path>
+            <path class="bb-ln" d="M32 14C26 14 22.5 11.5 21.5 8C25.5 8 29.5 10.5 32 14ZM32 14C38 14 41.5 11.5 42.5 8C38.5 8 34.5 10.5 32 14Z" stroke="url(#bbGh)" stroke-width="0.8" style="animation-delay: 1.8s"></path>
+          </g>
+          <g class="bb-sway bb-sway-l">
+            <path class="bb-ln" d="M31.5 38C30 31 25.5 26 21.5 22" stroke="#3F5A48" stroke-width="0.9" style="animation-delay: 1s"></path>
+            <g class="bb-daisy">
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" stroke="url(#bbGh)" stroke-width="0.7" style="animation-delay: 1.7s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(60 21 19.5)" stroke="url(#bbGh)" stroke-width="0.7" style="animation-delay: 1.75s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(120 21 19.5)" stroke="url(#bbGh)" stroke-width="0.7" style="animation-delay: 1.8s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(180 21 19.5)" stroke="url(#bbGh)" stroke-width="0.7" style="animation-delay: 1.85s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(240 21 19.5)" stroke="url(#bbGh)" stroke-width="0.7" style="animation-delay: 1.9s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(300 21 19.5)" stroke="url(#bbGh)" stroke-width="0.7" style="animation-delay: 1.95s"></ellipse>
+              <circle cx="21" cy="19.5" r="0.9" fill="#3F5A48"></circle>
+            </g>
+          </g>
+          <g class="bb-sway bb-sway-r">
+            <path class="bb-ln" d="M32.5 38C34 31 39 24 42.5 18.5" stroke="#3F5A48" stroke-width="0.9" style="animation-delay: 1.05s"></path>
+            <path class="bb-ln" d="M42.5 18.5C40 17 39.5 13.5 41 11C41.8 12.3 42.5 13.5 42.5 13.5C42.5 13.5 43.2 12.3 44 11C45.5 13.5 45 17 42.5 18.5ZM42.5 17.5V14.5" stroke="url(#bbGh)" stroke-width="0.85" style="animation-delay: 1.75s"></path>
+          </g>
+          <path class="bb-ln" d="M15 38H49V41H15Z" stroke="url(#bbGh)" stroke-width="0.95" style="animation-delay: 0s"></path>
+          <path class="bb-ln" d="M17.5 41H46.5L43 62H21Z" stroke="url(#bbGh)" stroke-width="0.95" style="animation-delay: .15s"></path>
+          <path class="bb-ln" d="M18 44H46M18.5 46.8H45.5" stroke="#D4AF37" stroke-width="0.55" style="animation-delay: .4s"></path>
+          <path class="bb-ln" d="M24 62A8 8 0 0 1 40 62M37.1 55.9L44.6 47M34.7 54.5L37.5 47M32 54V47M29.3 54.5L26.5 47M26.9 55.9L19.4 47" stroke="#3F5A48" stroke-width="0.6" style="animation-delay: .55s"></path>
+          <path class="bb-ln" d="M23 62H41V64.5H23ZM20 64.5H44V67H20Z" stroke="url(#bbGh)" stroke-width="0.9" style="animation-delay: .3s"></path>
+        </svg><span class="bb-text" lang="en"><span class="bb-word">Bloom<span class="bb-amp" aria-hidden="true"><svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M57 49C44 47 32 39 32 28C32 15 45 7 58 7C48 8.5 42 15 42 27C42 37 48 45 57 49Z"></path><path fill="currentColor" stroke="none" d="M57 50C36 50 17 63 17 81C17 100 34 112 52 112C40 110 31 98 31 81C31 66 42 54 57 50Z"></path><path d="M58 7C70 7 79 12 79 20C79 23.5 77.5 25.5 75 26.5" stroke-width="5"></path><path d="M52 112C66 112 75 103 78 92C81 81 88 72 97 70C100 69.5 101 72 99 74" stroke-width="5.5"></path></svg></span>Box</span><span class="bb-tag"><span class="bb-rule" aria-hidden="true"></span>THE ART OF LUXURY FLORAL<span class="bb-rule" aria-hidden="true"></span></span></span></a>
+    <nav class="hdr__nav" aria-label="ראשי"><a href="catalog.html">החנות</a><a href="catalog.html#boxes">מארזים</a><a href="product.html#hatbox">הסיגנצ'ר</a><a href="build.html">להרכיב מארז</a><a href="about.html">עלינו</a><a href="contact.html">צור קשר</a></nav>
+    <div class="hdr__end">
+      <button class="cart" type="button" aria-haspopup="dialog" aria-label="סל הקניות: 0 פריטים" data-cart><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cart__n" data-cart-count aria-hidden="true">0</span></button>
+      <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="פתיחת התפריט" data-menu-btn><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden data-menu>
+    <nav aria-label="תפריט נייד"><a href="catalog.html">החנות</a><a href="catalog.html#boxes">מארזים</a><a href="product.html#hatbox">הסיגנצ'ר</a><a href="build.html">להרכיב מארז</a><a href="about.html">עלינו</a><a href="contact.html">צור קשר</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="thx">
+  <div class="thx__in">
+    <div class="thx__mark" aria-hidden="true"><svg class="bb-mark" viewBox="0 0 64 72" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bbGt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9CF73"></stop><stop offset="0.5" stop-color="#D4AF37"></stop><stop offset="1" stop-color="#B8941F"></stop></linearGradient>
+          </defs>
+          <path class="bb-halo" d="M19 13A13 13 0 0 1 45 13" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="0.6 1.8" stroke-linecap="round"></path>
+          <g class="bb-sway bb-sway-c">
+            <path class="bb-ln" d="M32 38C32 30 32 21 32 13.5" stroke="#3F5A48" stroke-width="0.95" style="animation-delay: .9s"></path>
+            <path class="bb-ln" d="M32 31C28.5 31.2 25.5 30 24 27.5C27.5 27 30.5 28.5 32 31ZM31.3 30.5L25.5 28" stroke="#3F5A48" stroke-width="0.85" style="animation-delay: 1.2s"></path>
+            <path class="bb-ln" d="M32 26.5C35.5 26.7 38.5 25.5 40 23C36.5 22.5 33.5 24 32 26.5ZM32.7 26L38.5 23.5" stroke="#3F5A48" stroke-width="0.85" style="animation-delay: 1.3s"></path>
+            <path class="bb-ln" d="M32 13.5C29.5 10.5 29.5 6 32 3C34.5 6 34.5 10.5 32 13.5ZM32 12.5V5" stroke="url(#bbGt)" stroke-width="0.9" style="animation-delay: 1.5s"></path>
+            <path class="bb-ln" d="M32 13.5C27.5 12.5 25 9 25.5 5C28.5 6.5 31 9.5 32 13.5ZM32 13.5C36.5 12.5 39 9 38.5 5C35.5 6.5 33 9.5 32 13.5Z" stroke="url(#bbGt)" stroke-width="0.9" style="animation-delay: 1.65s"></path>
+            <path class="bb-ln" d="M32 14C26 14 22.5 11.5 21.5 8C25.5 8 29.5 10.5 32 14ZM32 14C38 14 41.5 11.5 42.5 8C38.5 8 34.5 10.5 32 14Z" stroke="url(#bbGt)" stroke-width="0.8" style="animation-delay: 1.8s"></path>
+          </g>
+          <g class="bb-sway bb-sway-l">
+            <path class="bb-ln" d="M31.5 38C30 31 25.5 26 21.5 22" stroke="#3F5A48" stroke-width="0.9" style="animation-delay: 1s"></path>
+            <g class="bb-daisy">
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" stroke="url(#bbGt)" stroke-width="0.7" style="animation-delay: 1.7s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(60 21 19.5)" stroke="url(#bbGt)" stroke-width="0.7" style="animation-delay: 1.75s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(120 21 19.5)" stroke="url(#bbGt)" stroke-width="0.7" style="animation-delay: 1.8s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(180 21 19.5)" stroke="url(#bbGt)" stroke-width="0.7" style="animation-delay: 1.85s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(240 21 19.5)" stroke="url(#bbGt)" stroke-width="0.7" style="animation-delay: 1.9s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(300 21 19.5)" stroke="url(#bbGt)" stroke-width="0.7" style="animation-delay: 1.95s"></ellipse>
+              <circle cx="21" cy="19.5" r="0.9" fill="#3F5A48"></circle>
+            </g>
+          </g>
+          <g class="bb-sway bb-sway-r">
+            <path class="bb-ln" d="M32.5 38C34 31 39 24 42.5 18.5" stroke="#3F5A48" stroke-width="0.9" style="animation-delay: 1.05s"></path>
+            <path class="bb-ln" d="M42.5 18.5C40 17 39.5 13.5 41 11C41.8 12.3 42.5 13.5 42.5 13.5C42.5 13.5 43.2 12.3 44 11C45.5 13.5 45 17 42.5 18.5ZM42.5 17.5V14.5" stroke="url(#bbGt)" stroke-width="0.85" style="animation-delay: 1.75s"></path>
+          </g>
+          <path class="bb-ln" d="M15 38H49V41H15Z" stroke="url(#bbGt)" stroke-width="0.95" style="animation-delay: 0s"></path>
+          <path class="bb-ln" d="M17.5 41H46.5L43 62H21Z" stroke="url(#bbGt)" stroke-width="0.95" style="animation-delay: .15s"></path>
+          <path class="bb-ln" d="M18 44H46M18.5 46.8H45.5" stroke="#D4AF37" stroke-width="0.55" style="animation-delay: .4s"></path>
+          <path class="bb-ln" d="M24 62A8 8 0 0 1 40 62M37.1 55.9L44.6 47M34.7 54.5L37.5 47M32 54V47M29.3 54.5L26.5 47M26.9 55.9L19.4 47" stroke="#3F5A48" stroke-width="0.6" style="animation-delay: .55s"></path>
+          <path class="bb-ln" d="M23 62H41V64.5H23ZM20 64.5H44V67H20Z" stroke="url(#bbGt)" stroke-width="0.9" style="animation-delay: .3s"></path>
+        </svg></div>
+    <h1 class="sr-only">תודה! ההזמנה בדרך</h1>
+    <canvas class="thx__write" data-thanks-write width="900" height="170" aria-hidden="true"></canvas>
+    <p class="thx__lead">נארוז את המתנה ביד, ונשלח לכם תמונה שלה לפני שהיא יוצאת לדרך.</p>
+    <p class="thx__note">זה אתר לדוגמה: לא בוצע תשלום ולא נשלחה הזמנה.</p>
+    <a class="btn btn--gold" href="index.html">חזרה לדף הבית <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
+  </div>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <a class="bb-logo bb-logo--inv" href="index.html" dir="ltr" aria-label="Bloom &amp; Box, לדף הבית"><svg class="bb-mark" viewBox="0 0 64 72" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bbGf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9CF73"></stop><stop offset="0.5" stop-color="#D4AF37"></stop><stop offset="1" stop-color="#B8941F"></stop></linearGradient>
+          </defs>
+          <path class="bb-halo" d="M19 13A13 13 0 0 1 45 13" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="0.6 1.8" stroke-linecap="round"></path>
+          <g class="bb-sway bb-sway-c">
+            <path class="bb-ln" d="M32 38C32 30 32 21 32 13.5" stroke="#3F5A48" stroke-width="0.95" style="animation-delay: .9s"></path>
+            <path class="bb-ln" d="M32 31C28.5 31.2 25.5 30 24 27.5C27.5 27 30.5 28.5 32 31ZM31.3 30.5L25.5 28" stroke="#3F5A48" stroke-width="0.85" style="animation-delay: 1.2s"></path>
+            <path class="bb-ln" d="M32 26.5C35.5 26.7 38.5 25.5 40 23C36.5 22.5 33.5 24 32 26.5ZM32.7 26L38.5 23.5" stroke="#3F5A48" stroke-width="0.85" style="animation-delay: 1.3s"></path>
+            <path class="bb-ln" d="M32 13.5C29.5 10.5 29.5 6 32 3C34.5 6 34.5 10.5 32 13.5ZM32 12.5V5" stroke="url(#bbGf)" stroke-width="0.9" style="animation-delay: 1.5s"></path>
+            <path class="bb-ln" d="M32 13.5C27.5 12.5 25 9 25.5 5C28.5 6.5 31 9.5 32 13.5ZM32 13.5C36.5 12.5 39 9 38.5 5C35.5 6.5 33 9.5 32 13.5Z" stroke="url(#bbGf)" stroke-width="0.9" style="animation-delay: 1.65s"></path>
+            <path class="bb-ln" d="M32 14C26 14 22.5 11.5 21.5 8C25.5 8 29.5 10.5 32 14ZM32 14C38 14 41.5 11.5 42.5 8C38.5 8 34.5 10.5 32 14Z" stroke="url(#bbGf)" stroke-width="0.8" style="animation-delay: 1.8s"></path>
+          </g>
+          <g class="bb-sway bb-sway-l">
+            <path class="bb-ln" d="M31.5 38C30 31 25.5 26 21.5 22" stroke="#3F5A48" stroke-width="0.9" style="animation-delay: 1s"></path>
+            <g class="bb-daisy">
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" stroke="url(#bbGf)" stroke-width="0.7" style="animation-delay: 1.7s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(60 21 19.5)" stroke="url(#bbGf)" stroke-width="0.7" style="animation-delay: 1.75s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(120 21 19.5)" stroke="url(#bbGf)" stroke-width="0.7" style="animation-delay: 1.8s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(180 21 19.5)" stroke="url(#bbGf)" stroke-width="0.7" style="animation-delay: 1.85s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(240 21 19.5)" stroke="url(#bbGf)" stroke-width="0.7" style="animation-delay: 1.9s"></ellipse>
+              <ellipse class="bb-ln" cx="21" cy="16.6" rx="1.25" ry="2.9" transform="rotate(300 21 19.5)" stroke="url(#bbGf)" stroke-width="0.7" style="animation-delay: 1.95s"></ellipse>
+              <circle cx="21" cy="19.5" r="0.9" fill="#3F5A48"></circle>
+            </g>
+          </g>
+          <g class="bb-sway bb-sway-r">
+            <path class="bb-ln" d="M32.5 38C34 31 39 24 42.5 18.5" stroke="#3F5A48" stroke-width="0.9" style="animation-delay: 1.05s"></path>
+            <path class="bb-ln" d="M42.5 18.5C40 17 39.5 13.5 41 11C41.8 12.3 42.5 13.5 42.5 13.5C42.5 13.5 43.2 12.3 44 11C45.5 13.5 45 17 42.5 18.5ZM42.5 17.5V14.5" stroke="url(#bbGf)" stroke-width="0.85" style="animation-delay: 1.75s"></path>
+          </g>
+          <path class="bb-ln" d="M15 38H49V41H15Z" stroke="url(#bbGf)" stroke-width="0.95" style="animation-delay: 0s"></path>
+          <path class="bb-ln" d="M17.5 41H46.5L43 62H21Z" stroke="url(#bbGf)" stroke-width="0.95" style="animation-delay: .15s"></path>
+          <path class="bb-ln" d="M18 44H46M18.5 46.8H45.5" stroke="#D4AF37" stroke-width="0.55" style="animation-delay: .4s"></path>
+          <path class="bb-ln" d="M24 62A8 8 0 0 1 40 62M37.1 55.9L44.6 47M34.7 54.5L37.5 47M32 54V47M29.3 54.5L26.5 47M26.9 55.9L19.4 47" stroke="#3F5A48" stroke-width="0.6" style="animation-delay: .55s"></path>
+          <path class="bb-ln" d="M23 62H41V64.5H23ZM20 64.5H44V67H20Z" stroke="url(#bbGf)" stroke-width="0.9" style="animation-delay: .3s"></path>
+        </svg><span class="bb-text" lang="en"><span class="bb-word">Bloom<span class="bb-amp" aria-hidden="true"><svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M57 49C44 47 32 39 32 28C32 15 45 7 58 7C48 8.5 42 15 42 27C42 37 48 45 57 49Z"></path><path fill="currentColor" stroke="none" d="M57 50C36 50 17 63 17 81C17 100 34 112 52 112C40 110 31 98 31 81C31 66 42 54 57 50Z"></path><path d="M58 7C70 7 79 12 79 20C79 23.5 77.5 25.5 75 26.5" stroke-width="5"></path><path d="M52 112C66 112 75 103 78 92C81 81 88 72 97 70C100 69.5 101 72 99 74" stroke-width="5.5"></path></svg></span>Box</span><span class="bb-tag"><span class="bb-rule" aria-hidden="true"></span>THE ART OF LUXURY FLORAL<span class="bb-rule" aria-hidden="true"></span></span></span></a>
+      <p>זרים ומארזי מתנה, נארזים ביד בסטודיו בפלורנטין.</p>
+    </div>
+    <div>
+      <h2 class="ftr__h">דברו איתנו</h2>
+      <ul>
+        <li><a href="https://wa.me/" data-assumed><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9.5 9.2c.3 2 1.7 3.7 3.7 4.6l1.2-.9 1.6.8c-.2 1.1-1.1 1.7-2.2 1.6-3.3-.4-6-3.2-6.2-6.4 0-1 .6-1.9 1.6-2.1l.8 1.6-.5.8Z"/></svg> וואטסאפ</a></li>
+        <li><a href="https://www.instagram.com/bloom_and_box1/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg> אינסטגרם<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="contact.html">טופס יצירת קשר</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="ftr__h">אזורי משלוח</h2>
+      <p data-assumed>תל אביב-יפו, רמת גן, גבעתיים, חולון, בת ים, בני ברק והרצליה. משלוח ₪35, חינם מעל ₪300.</p>
+    </div>
+    <div>
+      <h2 class="ftr__h">שעות פעילות</h2>
+      <p data-assumed>א׳ עד ה׳ 8:00 עד 18:00<br>ו׳ 8:00 עד 13:00</p>
+      <p class="ftr__small">הסטודיו: פלורנטין, תל אביב</p>
+    </div>
+  </div>
+  <div class="wrap ftr__legal"><span>© 2026 Bloom &amp; Box</span><span class="ftr__links"><a href="accessibility.html">הצהרת נגישות</a><a href="credits.html">קרדיטים לתמונות</a></span></div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+<dialog class="drawer" data-drawer aria-labelledby="drawer-h">
+  <div class="drawer__in">
+    <div class="drawer__top"><h2 id="drawer-h">הסל שלכם</h2><button class="drawer__x" type="button" data-drawer-close aria-label="סגירת הסל"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="drawer__count" data-drawer-count></p>
+    <p class="drawer__note">זה אתר לדוגמה: אין כאן תשלום, ושום הזמנה לא נשלחת באמת.</p>
+    <div class="drawer__actions">
+      <a class="btn btn--primary btn--grow" href="thanks.html" data-drawer-go>לסיום ההזמנה <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
+      <button class="btn btn--secondary btn--grow" type="button" data-drawer-close>להמשיך לבחור</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="a11yw" dir="rtl">
+  <button class="a11yw__btn" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11y-panel" data-a11y-btn>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><path d="M4.5 8.2c2.4.8 4.9 1.2 7.5 1.2s5.1-.4 7.5-1.2"/><path d="M12 9.4v5.2"/><path d="M12 14.6l-3.2 6.2M12 14.6l3.2 6.2"/></svg>
+  </button>
+  <div class="a11yw__panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-h" hidden data-a11y-panel>
+    <div class="a11yw__top"><h2 id="a11y-h">תפריט נגישות</h2><button class="a11yw__x" type="button" aria-label="סגירת תפריט הנגישות" data-a11y-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <fieldset class="a11yw__size"><legend>גודל טקסט</legend>
+      <label><input type="radio" name="a11y-text" value="100" data-a11y-text checked><span>רגיל</span></label>
+      <label><input type="radio" name="a11y-text" value="110" data-a11y-text><span>110%</span></label>
+      <label><input type="radio" name="a11y-text" value="125" data-a11y-text><span>125%</span></label>
+    </fieldset>
+    <div class="a11yw__toggles">
+      <button type="button" aria-pressed="false" data-a11y-toggle="contrast"><span class="a11yw__ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></span>ניגודיות גבוהה</button>
+      <button type="button" aria-pressed="false" data-a11y-toggle="links"><span class="a11yw__ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>הדגשת קישורים וכפתורים</button>
+      <button type="button" aria-pressed="false" data-a11y-toggle="font"><span class="a11yw__ic" aria-hidden="true">א</span>גופן קריא</button>
+      <button type="button" aria-pressed="false" data-a11y-toggle="still"><span class="a11yw__ic" aria-hidden="true">❚❚</span>עצירת אנימציות ותנועה</button>
+    </div>
+    <button class="a11yw__reset" type="button" data-a11y-reset>איפוס הגדרות</button>
+    <a class="a11yw__link" href="accessibility.html">הצהרת נגישות</a>
+    <p class="sr-only" role="status" aria-live="polite" data-a11y-status></p>
+  </div>
+</div>
+
+<script src="site.js" defer></script>
+<script src="thanks.js" defer></script>
+<script src="a11y.js" defer></script>
+</body>
+</html>
