@@ -3,8 +3,12 @@
 (() => {
   const cv = document.querySelector('[data-thanks-write]');
   if (!cv) return;
-  try { localStorage.setItem('bb4-cart', 0); } catch (e) {}
-  const cartN = document.querySelector('[data-cart-count]'); if (cartN) cartN.textContent = '0';
+  /* the order number and total come back from the server in the address */
+  const q = new URLSearchParams(location.search), num = q.get('order'), tot = q.get('total');
+  const note = document.querySelector('.thx__note');
+  if (note) note.textContent = /^\d+$/.test(num || '') && num !== '0'
+    ? `מספר ההזמנה: ${num}${/^\d+$/.test(tot || '') ? ` · סה״כ ₪${tot}` : ''}. ניצור איתכם קשר בטלפון לתשלום ולאישור.`
+    : 'ההזמנה התקבלה. ניצור איתכם קשר בטלפון לתשלום ולאישור.';
   let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
   document.addEventListener('bb:a11y', e => { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || !!e.detail.still; });
   const W = 900, H = 170, TEXT = 'תודה! ההזמנה בדרך', START = 100, TPC = 5;   // the pen starts once the logo is drawn

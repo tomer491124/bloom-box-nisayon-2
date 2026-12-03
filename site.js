@@ -31,12 +31,15 @@
   const watch = el => io ? io.observe(el) : el.classList.add('is-in');
   $$('[data-reveal],[data-unfold]').forEach(watch);
 
-  /* ---------- cart (kept in this browser only) ---------- */
-  let count = 0;
-  try { count = +localStorage.getItem('bb4-cart') || 0; } catch (e) {}
+  /* ---------- cart: what was picked, kept in this browser only (prices are worked out again on the server) ---------- */
+  const CART = 'bb-cart';
+  const readCart = () => { try { const c = JSON.parse(localStorage.getItem(CART) || '[]'); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
+  const writeCart = c => { try { localStorage.setItem(CART, JSON.stringify(c)); localStorage.removeItem('bb4-cart'); } catch (e) {} };
+  let count = readCart().reduce((t, i) => t + (+i.qty || 0), 0);
   const cartEl = $('[data-cart]'), cartN = $('[data-cart-count]');
   const paint = () => { if (cartN) cartN.textContent = count; if (cartEl) cartEl.setAttribute('aria-label', `סל הקניות: ${count} פריטים`); };
   paint();
+  window.BB_CART = { read: readCart, write: c => { writeCart(c); count = c.reduce((t, i) => t + (+i.qty || 0), 0); paint(); } };
   const toast = $('[data-toast]'); let tt;
   const say = msg => { if (!toast) return; toast.textContent = msg; toast.hidden = false; requestAnimationFrame(() => toast.classList.add('is-on'));
     clearTimeout(tt); tt = setTimeout(() => { toast.classList.remove('is-on'); setTimeout(() => toast.hidden = true, 320); }, 2400); };
@@ -56,10 +59,16 @@
     ], { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
     return anim.finished.then(() => el.remove(), () => el.remove());
   }
-  function add(n, from, label) {
+  function add(n, from, label, item) {
+    if (item) {
+      const c = readCart();
+      /* the same product, size and greeting just adds to the quantity */
+      const same = c.find(x => x.type === 'product' && item.type === 'product' && x.id === item.id && x.size === item.size && (x.card || '') === (item.card || ''));
+      if (same) same.qty = Math.min(9, same.qty + item.qty); else c.push(item);
+      writeCart(c.slice(0, 20));
+    }
     fly(from).then(() => {
-      count += n; paint();
-      try { localStorage.setItem('bb4-cart', count); } catch (e) {}
+      count = readCart().reduce((t, i) => t + (+i.qty || 0), 0); paint();
       if (cartN && !reduce) { cartN.classList.remove('is-bump'); void cartN.offsetWidth; cartN.classList.add('is-bump'); }
     });
     say(`${label} נוסף לסל`);
@@ -92,7 +101,7 @@
   const PRODUCTS = window.BB_PRODUCTS || [];
   $$('[data-quick-add]').forEach(b => b.addEventListener('click', () => {
     const card = b.closest('.pcard'); const name = card ? $('.pcard__name', card).textContent : 'המוצר';
-    done(b); add(1, b, name);
+    done(b); add(1, b, name, { type: 'product', id: b.dataset.quickAdd, size: null, qty: 1, name, price: card ? +card.dataset.price : 0 });
   }));
 
   /* ---------- catalog: type + occasion filters, sort, #hash ---------- */
@@ -152,7 +161,7 @@
     sizes.addEventListener('change', e => { size = +e.target.value; paintPrice(); });
     $$('[data-qty]').forEach(b => b.addEventListener('click', () => { qty = Math.max(1, Math.min(9, qty + +b.dataset.qty)); $('[data-qty-out]').textContent = qty; paintPrice(); }));
     const t = $('[data-card-text]'), tc = $('[data-card-count]'); t.addEventListener('input', () => tc.textContent = t.value.length);
-    const onAdd = b => () => { done(b, 'נוסף לסל ✓'.replace(' ✓', '')); add(qty, b, p.name); };
+    const onAdd = b => () => { done(b, 'נוסף לסל ✓'.replace(' ✓', '')); add(qty, b, p.name, { type: 'product', id: p.id, size: p.sizes && p.sizes.length > 1 ? size : null, sizeName: p.sizes && p.sizes.length > 1 ? p.sizes[size][0] : '', qty, name: p.name, price: price(), card: t.value.trim().slice(0, 200) }); };
     const a1 = $('[data-add]'), a2 = $('[data-add-sticky]');
     a1.addEventListener('click', onAdd(a1)); a2.addEventListener('click', onAdd(a2));
     addEventListener('hashchange', () => { load(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
@@ -315,7 +324,8 @@
     }
     $$('[data-build-add],[data-build-add-sticky]').forEach(b => b.addEventListener('click', () => {
       if (tying) return; tying = true; done(b);
-      tie().then(() => add(1, svg, 'המארז שהרכבתם'));
+      tie().then(() => add(1, svg, 'המארז שהרכבתם', { type: 'build', size: state.size, color: state.color, flower: state.flower, extras: state.extras.slice(), cardType: state.card, card: state.card === 'none' ? '' : $('[data-card]').value.trim().slice(0, 200), qty: 1, name: 'מארז שהרכבתם', price: total().t,
+        detail: [`קופסה ${G.sizes.find(x => x[0] === state.size)[1]}`, G.colors.find(x => x[0] === state.color)[1], G.flowers.find(x => x[0] === state.flower)[1], ...state.extras.map(k => G.extras.find(x => x[0] === k)[1])].join(' · ') }));
       if (reduce) tying = false;
     }));
     const sticky = $('[data-sticky]');

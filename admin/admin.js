@@ -47,6 +47,9 @@
   const show = name => {
     $$('[data-view]').forEach(v => { v.hidden = v.dataset.view !== name; });
     $('[data-logout]').hidden = !session;
+    const inApp = ['list', 'orders', 'edit'].includes(name);
+    $('[data-tabs]').hidden = !inApp;
+    $$('[data-tab]').forEach(t => { const on = t.dataset.tab === name || (name === 'edit' && t.dataset.tab === 'list'); on ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
     const h = $(`[data-view="${name}"] h1`); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     scrollTo(0, 0);
   };
@@ -244,6 +247,68 @@
     } catch (x) { if (x.message !== 'signed-out') say(errText(x), true); }
   });
 
+  /* ---------- orders ---------- */
+  const STATUS = { awaiting_payment: 'ממתינה לתשלום', paid: 'שולמה', preparing: 'בהכנה', sent: 'נשלחה / נאספה', done: 'הושלמה', cancelled: 'בוטלה' };
+  const fmtDate = iso => new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric', ...(iso.length > 10 ? { hour: '2-digit', minute: '2-digit' } : {}) });
+  let orders = [];
+  async function loadOrders() {
+    const f = $('[data-o-filter]').value;
+    const q = f === 'open' ? '&status=not.in.(done,cancelled)' : f === 'all' ? '' : `&status=eq.${f}`;
+    orders = await api(`/rest/v1/orders?select=*&order=created_at.desc&limit=200${q}`);
+    const waiting = (await api('/rest/v1/orders?select=id&status=eq.awaiting_payment&limit=100')).length;
+    const badge = $('[data-new-count]'); badge.hidden = !waiting; badge.textContent = waiting; badge.setAttribute('aria-label', `${waiting} ממתינות לתשלום`);
+    const ul = $('[data-olist]');
+    ul.innerHTML = orders.length ? orders.map(o => `
+      <li class="order st-${esc(o.status)}">
+        <div class="order__head">
+          <h2 class="order__num">הזמנה ${o.number}</h2>
+          <span class="tag tag--${esc(o.status)}">${STATUS[o.status] || esc(o.status)}</span>
+          <span class="order__when">התקבלה ${esc(fmtDate(o.created_at))}</span>
+        </div>
+        <div class="order__grid">
+          <div>
+            <p class="order__k">${o.method === 'pickup' ? 'איסוף עצמי' : 'משלוח'} · ${esc(fmtDate(o.delivery_date))}</p>
+            <p><strong>${esc(o.customer_name)}</strong> · <a href="tel:${esc(o.customer_phone)}" dir="ltr">${esc(o.customer_phone)}</a>${o.customer_email ? ` · <a href="mailto:${esc(o.customer_email)}" dir="ltr">${esc(o.customer_email)}</a>` : ''}</p>
+            ${o.method === 'delivery' ? `<p>${esc(o.street)}, ${esc(o.city)}</p>` : ''}
+            ${o.recipient_name || o.recipient_phone ? `<p>למסור ל: ${esc(o.recipient_name || '')} ${o.recipient_phone ? `<a href="tel:${esc(o.recipient_phone)}" dir="ltr">${esc(o.recipient_phone)}</a>` : ''}</p>` : ''}
+            ${o.notes ? `<p class="order__notes">הערות: ${esc(o.notes)}</p>` : ''}
+          </div>
+          <div>
+            <ul class="order__items">${(o.items || []).map(it => `<li><span>${it.qty}× ${esc(it.name)}${it.size ? ` · ${esc(it.size)}` : ''}${it.detail ? `<small>${esc(it.detail)}</small>` : ''}${it.card ? `<small>ברכה: "${esc(it.card)}"</small>` : ''}</span><span>₪${it.line}</span></li>`).join('')}</ul>
+            <p class="order__sum">${o.delivery_fee ? `משלוח ₪${o.delivery_fee} · ` : ''}<strong>סה״כ ₪${o.total}</strong></p>
+          </div>
+        </div>
+        <div class="order__act">
+          <div class="field field--inline"><label for="st-${esc(o.id)}">מצב</label>
+            <select id="st-${esc(o.id)}" data-status-for="${esc(o.id)}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === o.status ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+          <div class="field order__note"><label for="nt-${esc(o.id)}">הערה פנימית (רק אתה רואה)</label>
+            <textarea id="nt-${esc(o.id)}" rows="1" maxlength="400" data-note-for="${esc(o.id)}">${esc(o.admin_note || '')}</textarea></div>
+          <button type="button" class="btn btn--small" data-save-note="${esc(o.id)}">שמירת הערה</button>
+        </div>
+      </li>`).join('') : '<li class="empty">אין הזמנות להצגה.</li>';
+  }
+  $('[data-o-filter]').addEventListener('change', () => loadOrders().catch(x => { if (x.message !== 'signed-out') say(errText(x), true); }));
+  $('[data-olist]').addEventListener('change', async e => {
+    const sel = e.target.closest('[data-status-for]'); if (!sel) return;
+    const o = orders.find(x => x.id === sel.dataset.statusFor); const prev = o.status;
+    try { await api(`/rest/v1/orders?id=eq.${encodeURIComponent(o.id)}`, { method: 'PATCH', body: { status: sel.value } });
+      o.status = sel.value; say(`הזמנה ${o.number}: ${STATUS[sel.value]}.`);
+      const li = sel.closest('.order'); li.className = `order st-${sel.value}`; const tag = li.querySelector('.tag'); tag.className = `tag tag--${sel.value}`; tag.textContent = STATUS[sel.value]; }
+    catch (x) { sel.value = prev; if (x.message !== 'signed-out') say('העדכון לא הצליח: ' + errText(x), true); }
+  });
+  $('[data-olist]').addEventListener('click', async e => {
+    const b = e.target.closest('[data-save-note]'); if (!b) return;
+    const o = orders.find(x => x.id === b.dataset.saveNote); const t = $(`[data-note-for="${CSS.escape(o.id)}"]`);
+    b.disabled = true;
+    try { await api(`/rest/v1/orders?id=eq.${encodeURIComponent(o.id)}`, { method: 'PATCH', body: { admin_note: t.value.trim() || null } }); o.admin_note = t.value.trim(); say(`ההערה להזמנה ${o.number} נשמרה.`); }
+    catch (x) { if (x.message !== 'signed-out') say('השמירה לא הצליחה: ' + errText(x), true); }
+    b.disabled = false;
+  });
+  $$('[data-tab]').forEach(t => t.addEventListener('click', async () => {
+    try { if (t.dataset.tab === 'orders') await loadOrders(); else await loadList(); show(t.dataset.tab); }
+    catch (x) { if (x.message !== 'signed-out') say(errText(x), true); }
+  }));
+
   /* ---------- coming back from the confirmation email ---------- */
   const back = new URLSearchParams(location.hash.slice(1));
   if (back.get('access_token')) {
@@ -263,7 +328,7 @@
     try {
       const me = await api('/rest/v1/admins?select=user_id');
       if (!me.length) { $('[data-me]').textContent = session.email || ''; show('pending'); return; }
-      await loadList(); show('list');
+      await loadList(); await loadOrders(); show('orders');
     } catch (x) { if (x.message !== 'signed-out') { say(errText(x), true); show('login'); } }
   }
   start();

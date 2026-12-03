@@ -10,13 +10,17 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Heebo:wght@400;500&display=swap">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן המרכזי</a>
 <header class="top">
   <div class="top__in">
     <p class="brand"><span lang="en">Bloom &amp; Box</span> <span class="brand__sub">ניהול</span></p>
+    <nav class="tabs" aria-label="אזורי הניהול" data-tabs hidden>
+      <button type="button" class="tab" data-tab="orders">הזמנות <span class="tab__n" data-new-count hidden></span></button>
+      <button type="button" class="tab" data-tab="list">מוצרים</button>
+    </nav>
     <nav class="top__nav" aria-label="ראשי">
       <a href="../index.html" target="_blank" rel="noopener">לאתר החנות<span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
       <button type="button" class="link" data-logout hidden>יציאה</button>
@@ -54,6 +58,22 @@
     </div>
     <p class="hint">מוצר מוסתר לא מופיע באתר, אבל נשאר שמור כאן. שינויים מופיעים באתר מיד, ברענון העמוד.</p>
     <ul class="plist" data-plist></ul>
+  </section>
+
+  <!-- 5. orders -->
+  <section class="panel" data-view="orders" hidden aria-labelledby="h-orders">
+    <div class="list__head">
+      <h1 id="h-orders">הזמנות</h1>
+      <div class="field field--inline"><label for="o-filter">להציג</label>
+        <select id="o-filter" data-o-filter>
+          <option value="open">פתוחות (עוד לא הושלמו)</option>
+          <option value="awaiting_payment">ממתינות לתשלום</option>
+          <option value="all">הכול</option>
+          <option value="cancelled">בוטלו</option>
+        </select></div>
+    </div>
+    <p class="hint">הזמנה חדשה מגיעה במצב "ממתינה לתשלום". מתקשרים ללקוח, גובים, ומעדכנים את המצב.</p>
+    <ul class="olist" data-olist></ul>
   </section>
 
   <!-- 4. edit / new -->
@@ -137,7 +157,7 @@
   </div>
 </dialog>
 
-<script src="../config.js?v=4"></script>
-<script src="admin.js?v=4"></script>
+<script src="../config.js?v=5"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>
