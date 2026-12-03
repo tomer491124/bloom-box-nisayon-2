@@ -5,6 +5,7 @@
   let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
   document.addEventListener('bb:a11y', e => { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || !!e.detail.still; });
   const nis = n => '₪' + n;
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- header: line after scroll, mobile menu ---------- */
   const hdr = $('[data-hdr]');
@@ -141,10 +142,10 @@
       $('[data-name]').textContent = p.name; $('[data-body]').textContent = p.body; $('[data-crumb]').textContent = CAT[p.cat] || '';
       img.src = window.BB_IMG ? window.BB_IMG(p) : `img/p/${p.id}.webp`; img.alt = p.alt;
       badge.hidden = !p.badge; if (p.badge) badge.textContent = p.badge;
-      $('[data-spec]').innerHTML = (p.spec || []).map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
+      $('[data-spec]').innerHTML = (p.spec || []).map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
       if (p.sizes && p.sizes.length > 1) {
         sizesWrap.hidden = false;
-        sizes.innerHTML = p.sizes.map(([n, pr], i) => `<label class="opt"><input type="radio" name="size" value="${i}" ${i === size ? 'checked' : ''}><span>${n} <b class="price-sm">${nis(pr)}</b></span></label>`).join('');
+        sizes.innerHTML = p.sizes.map(([n, pr], i) => `<label class="opt"><input type="radio" name="size" value="${i}" ${i === size ? 'checked' : ''}><span>${esc(n)} <b class="price-sm">${nis(+pr)}</b></span></label>`).join('');
       } else sizesWrap.hidden = true;
       paintPrice();
     };

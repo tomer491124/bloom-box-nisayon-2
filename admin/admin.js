@@ -1,6 +1,8 @@
 /* Bloom & Box – admin. Talks to Supabase directly over its REST API (no libraries).
    Only signed-in admins can change anything: the database checks it, not this file. */
 (() => {
+  /* refuse to run inside someone else's frame (clickjacking) */
+  if (window.top !== window.self) { document.body.innerHTML = '<p style="padding:24px">אתר הניהול לא נפתח בתוך אתר אחר. <a href="' + location.href + '" target="_top">פתיחה בחלון רגיל</a></p>'; return; }
   const C = window.BB_SUPABASE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
