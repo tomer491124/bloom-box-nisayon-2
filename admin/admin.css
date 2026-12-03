@@ -163,3 +163,7 @@ input[type=file] { font: inherit; max-width: 100%; }
 .tag--paid, .tag--preparing { background: #dfe9e2; color: var(--ink); }
 .tag--sent, .tag--done { background: #eceeea; color: #3c4a42; }
 .tag--cancelled { background: #eee; color: #555; }
+
+.order__bonus { padding: 8px 12px; border-radius: 10px; background: #fbf7ea; border: 1px solid #ecdca6; font-weight: 500; overflow-wrap: anywhere; }
+.order__style { color: var(--ink-soft); }
+.order__style.is-hand { color: var(--ink); }

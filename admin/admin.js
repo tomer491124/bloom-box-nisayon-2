@@ -275,7 +275,9 @@
           </div>
           <div>
             <ul class="order__items">${(o.items || []).map(it => `<li><span>${it.qty}× ${esc(it.name)}${it.size ? ` · ${esc(it.size)}` : ''}${it.detail ? `<small>${esc(it.detail)}</small>` : ''}${it.card ? `<small>ברכה: "${esc(it.card)}"</small>` : ''}</span><span>₪${it.line}</span></li>`).join('')}</ul>
-            <p class="order__sum">${o.delivery_fee ? `משלוח ₪${o.delivery_fee} · ` : ''}<strong>סה״כ ₪${o.total}</strong></p>
+            <p class="order__style${o.card_style === 'handwritten' ? ' is-hand' : ''}">ברכות: ${o.card_style === 'handwritten' ? `<strong>לכתוב ביד</strong>${o.card_fee ? ` (שולם ₪${o.card_fee})` : ' (בחינם, הטבה מ-₪350)'}` : 'להדפיס'}</p>
+            ${o.bonus ? `<p class="order__bonus">מתנה מאיתנו (בחינם): ${o.bonus === 'card' ? `כרטיס ברכה בכתב יד${o.bonus_card ? ` – "${esc(o.bonus_card)}"` : ' – אם אין ברכה בהזמנה, לכתוב ברכה משלנו'}` : 'מתנה קטנה בהפתעה'}</p>` : ''}
+            <p class="order__sum">${o.delivery_fee ? `משלוח ₪${o.delivery_fee} · ` : 'משלוח חינם · '}<strong>סה״כ ₪${o.total}</strong></p>
           </div>
         </div>
         <div class="order__act">

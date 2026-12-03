@@ -910,3 +910,13 @@ body[data-page="thanks"] .hdr :focus-visible { outline-color: var(--gold); }
 .co__status { margin: 0; }
 .co input[aria-invalid="true"], .co textarea[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
 html.a11y-contrast .co__cart, html.a11y-contrast .co__pay { background: #000 !important; border-color: #fff !important; }
+
+.co__perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.co__perks li { position: relative; padding: 8px 12px 8px 12px; padding-inline-start: 34px; border-radius: 12px; background: var(--paper-deep); font-size: 15px; }
+.co__perks li::before { content: ""; position: absolute; inset-inline-start: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 2px solid var(--gold-text); }
+.co__perks li.is-on { background: #e7efe9; font-weight: 500; }
+.co__perks li.is-on::before { background: var(--ink); border-color: var(--ink); }
+.co__bonus { padding: 16px; border-radius: 16px; border: 1px solid var(--gold); background: #fbf7ea; }
+.co__bonus[hidden] { display: none; }
+html.a11y-contrast .co__perks li, html.a11y-contrast .co__bonus { background: #000 !important; border: 1px solid #fff !important; }
+.co [hidden] { display: none !important; }

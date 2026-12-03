@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{const a=JSON.parse(localStorage.getItem('bb-a11y')||'{}'),h=document.documentElement;if(a.text===110||a.text===125)h.classList.add('a11y-text-'+a.text);['contrast','links','font','still'].forEach(k=>{if(a[k])h.classList.add('a11y-'+k)})}catch(e){}</script>
 <script>
@@ -111,9 +111,11 @@
           <dl class="co__sum">
             <div><dt>מוצרים</dt><dd data-co-sub>₪0</dd></div>
             <div><dt>משלוח</dt><dd data-co-fee>₪0</dd></div>
+            <div data-co-cardrow hidden><dt>כרטיס בכתב יד</dt><dd>₪10</dd></div>
             <div class="co__total"><dt>סה״כ</dt><dd data-co-total aria-live="polite">₪0</dd></div>
           </dl>
-          <p class="hint">משלוח ₪35, חינם בהזמנה מעל ₪300 או באיסוף עצמי. הסכום הסופי נבדק שוב בשליחה.</p>
+          <ul class="co__perks" data-co-perks aria-live="polite"></ul>
+          <p class="hint">כרטיס מודפס חינם תמיד. כרטיס בכתב יד ₪10, ומ-₪350 בחינם או מתנה קטנה במקומו. משלוח ₪35, חינם מ-₪500 או באיסוף עצמי. הסכום הסופי נבדק שוב בשליחה.</p>
         </section>
 
         <form class="form co__form" novalidate data-co-form aria-labelledby="co-form-h">
@@ -142,6 +144,26 @@
             </div>
             <div class="field"><label for="co-date">תאריך *</label><input id="co-date" name="date" type="date" required aria-describedby="co-date-hint co-date-err"><p class="hint" id="co-date-hint">ראשון עד שישי. אין משלוחים ואיסופים בשבת.</p><p class="err" id="co-date-err" hidden></p></div>
             <div class="field"><label for="co-notes">הערות (לא חובה)</label><textarea id="co-notes" name="notes" rows="3" maxlength="400" placeholder="קוד לבניין, שעה מועדפת, הפתעה..."></textarea></div>
+          </fieldset>
+
+          <fieldset class="fs co__bonus" data-co-style hidden>
+            <legend class="co__legend">איך לכתוב את הברכות?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="card_style" value="printed" checked><span>כרטיס מודפס · חינם</span></label>
+              <label class="opt"><input type="radio" name="card_style" value="handwritten"><span>בכתב יד · ₪10</span></label>
+            </div>
+            <p class="hint">המחיר לכל ההזמנה, גם אם יש בה כמה כרטיסים. מ-₪350 כתב יד בחינם.</p>
+          </fieldset>
+
+          <fieldset class="fs co__bonus" data-co-bonus hidden>
+            <legend class="co__legend">מתנה מאיתנו</legend>
+            <p class="hint">ההזמנה שלכם מ-₪350 ומעלה, אז מגיע לכם משהו מאיתנו בלי תוספת תשלום. מה תעדיפו?</p>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="bonus" value="card" checked><span>כרטיס ברכה בכתב יד</span></label>
+              <label class="opt"><input type="radio" name="bonus" value="gift"><span>מתנה קטנה בהפתעה</span></label>
+            </div>
+            <p class="hint" data-co-bonus-gift-note hidden>הברכות שכתבתם יגיעו בכרטיס מודפס, ואנחנו נוסיף מתנה קטנה.</p>
+            <div class="field" data-co-bonus-card><label for="co-bonus-card">מה לכתוב בכרטיס? (לא חובה)</label><textarea id="co-bonus-card" name="bonus_card" rows="2" maxlength="200" placeholder="אם כבר כתבתם ברכה למוצר, נכתוב אותה ביד. אחרת נכתוב ברכה חמה משלנו"></textarea></div>
           </fieldset>
 
           <div class="co__hp" aria-hidden="true"><label for="co-website">אתר</label><input id="co-website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -206,7 +228,7 @@
     </div>
     <div>
       <h2 class="ftr__h">אזורי משלוח</h2>
-      <p data-assumed>תל אביב-יפו, רמת גן, גבעתיים, חולון, בת ים, בני ברק והרצליה. משלוח ₪35, חינם מעל ₪300.</p>
+      <p data-assumed>תל אביב-יפו, רמת גן, גבעתיים, חולון, בת ים, בני ברק והרצליה. משלוח ₪35, חינם בהזמנה מ-₪500.</p>
     </div>
     <div>
       <h2 class="ftr__h">שעות פעילות</h2>
@@ -253,7 +275,7 @@
 </div>
 
 <script src="site.js?v=5" defer></script>
-<script src="checkout.js?v=5" defer></script>
+<script src="checkout.js?v=7" defer></script>
 <script src="a11y.js?v=5" defer></script>
 </body>
 </html>

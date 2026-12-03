@@ -13,9 +13,11 @@ const GIFT = {
   colors: { "#1F3A2E": "ירוק יער", "#2a2622": "שחור", "#FFFDF9": "לבן", "#E8A3A8": "ורוד", "#d8c3a5": "חול" } as Record<string, string>,
   flowers: { none: ["בלי פרחים", [0, 0, 0]], red: ["ורדים אדומים", [89, 149, 219]], white: ["ורדים לבנים", [89, 149, 219]], pink: ["ורדים ורודים", [89, 149, 219]], peony: ["אדמוניות", [119, 189, 269]], season: ["מיקס עונתי", [69, 119, 169]] } as Record<string, [string, number[]]>,
   extras: { pralines: ["פרלינים בלגיים", 45], bar: ["טבלת שוקולד", 25], macarons: ["מקרונים", 49], "red-wine": ["יין אדום", 89], "white-wine": ["יין לבן", 85], candle: ["נר ריחני", 59], honey: ["צנצנת דבש", 35] } as Record<string, [string, number]>,
-  cards: { classic: ["כרטיס קלאסי", 0], gold: ["כרטיס מוטבע", 12], none: ["בלי כרטיס", 0] } as Record<string, [string, number]>,
+  cards: { classic: ["כרטיס מודפס", 0], gold: ["כרטיס מוטבע", 12], none: ["בלי כרטיס", 0] } as Record<string, [string, number]>,
 };
-const DELIVERY_FEE = 35, FREE_FROM = 300;
+// printed card: free for everyone. handwritten: HANDWRITTEN_FEE once per order under BONUS_FROM.
+// from BONUS_FROM the customer picks a free handwritten card or a small gift. delivery is free from FREE_FROM.
+const DELIVERY_FEE = 35, FREE_FROM = 500, BONUS_FROM = 350, HANDWRITTEN_FEE = 10;
 
 const cors = (origin: string | null) => ({
   "Access-Control-Allow-Origin": origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
@@ -112,7 +114,17 @@ Deno.serve(async (req) => {
   }
   const subtotal = lines.reduce((t, l) => t + l.line, 0);
   const delivery_fee = method === "pickup" || subtotal >= FREE_FROM ? 0 : DELIVERY_FEE;
-  const total = subtotal + delivery_fee;
+  // does the order have any card at all? (a greeting on a product, or a card in a built box)
+  const hasCard = lines.some((l) => l.card) || b.items.some((i: any) => i && i.type === "build" && (i.cardType || "classic") !== "none");
+  let bonus: string | null = null, bonus_card: string | null = null, card_style = "printed", card_fee = 0;
+  if (subtotal >= BONUS_FROM) {
+    // from 350: a free handwritten card, or a small gift from us (then the cards are printed)
+    bonus = b.bonus === "gift" ? "gift" : b.bonus === "card" ? "card" : null;
+    if (bonus === "card") { card_style = "handwritten"; bonus_card = str(b.bonus_card, 200) || null; }
+  } else if (hasCard && b.card_style === "handwritten") {
+    card_style = "handwritten"; card_fee = HANDWRITTEN_FEE;   // once per order
+  }
+  const total = subtotal + delivery_fee + card_fee;
 
   // ---- a little protection from floods: at most 5 orders per address in 10 minutes ----
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
@@ -127,10 +139,10 @@ Deno.serve(async (req) => {
   const row = {
     customer_name: name, customer_phone: phone, customer_email: email || null, method,
     recipient_name, recipient_phone, city: method === "delivery" ? city : null, street: method === "delivery" ? street : null,
-    delivery_date: date, notes, items: lines, subtotal, delivery_fee, total, ip_hash,
+    delivery_date: date, notes, items: lines, subtotal, delivery_fee, total, bonus, bonus_card, card_style, card_fee, ip_hash,
   };
-  const r = await db("orders?select=number,total,status", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
+  const r = await db("orders?select=number,total,status,bonus,card_style", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
   if (!r.ok) { console.error("insert failed", r.status, await r.text()); return reply(origin, 500, { error: "לא הצלחנו לשמור את ההזמנה. נסו שוב בעוד רגע." }); }
   const [o] = await r.json();
-  return reply(origin, 200, { number: o.number, total: o.total, status: o.status });
+  return reply(origin, 200, { number: o.number, total: o.total, status: o.status, bonus: o.bonus, card_style: o.card_style });
 });

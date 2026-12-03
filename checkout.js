@@ -7,7 +7,7 @@
   const C = window.BB_SUPABASE;
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nis = n => '₪' + n;
-  const FEE = 35, FREE_FROM = 300;
+  const FEE = 35, FREE_FROM = 500, BONUS_FROM = 350, HAND = 10;
   const cart = () => (window.BB_CART ? window.BB_CART.read() : []);
   const save = c => window.BB_CART && window.BB_CART.write(c);
   const byId = Object.fromEntries((window.BB_PRODUCTS || []).map(p => [p.id, p]));
@@ -50,7 +50,18 @@
     const fee = method() === 'pickup' || sub >= FREE_FROM ? 0 : FEE;
     $('[data-co-sub]').textContent = nis(sub);
     $('[data-co-fee]').textContent = fee ? nis(fee) : 'חינם';
-    $('[data-co-total]').textContent = nis(sub + fee);
+    const hasCard = c.some(it => it.card || (it.type === 'build' && (it.cardType || 'classic') !== 'none'));
+    const styleBox = $('[data-co-style]'); styleBox.hidden = !(hasCard && sub < BONUS_FROM);
+    const hand = !styleBox.hidden && form.elements.card_style.value === 'handwritten';
+    $('[data-co-cardrow]').hidden = !hand;
+    $('[data-co-total]').textContent = nis(sub + fee + (hand ? HAND : 0));
+    /* how far from the free card or gift, and from free delivery */
+    const perks = [];
+    perks.push(sub >= BONUS_FROM ? '<li class="is-on">מגיע לכם כרטיס בכתב יד או מתנה קטנה מאיתנו, בחינם. בוחרים למטה.</li>'
+      : `<li>עוד ${nis(BONUS_FROM - sub)} לכרטיס בכתב יד בחינם או מתנה קטנה מאיתנו</li>`);
+    if (method() !== 'pickup') perks.push(sub >= FREE_FROM ? '<li class="is-on">המשלוח עליכם, חינם.</li>' : `<li>עוד ${nis(FREE_FROM - sub)} למשלוח חינם</li>`);
+    $('[data-co-perks]').innerHTML = c.length ? perks.join('') : '';
+    const bonus = $('[data-co-bonus]'); if (bonus) bonus.hidden = sub < BONUS_FROM;
     return c;
   }
 
@@ -64,6 +75,10 @@
     save(c); render();
     const f = focusSel && $(focusSel); if (f) f.focus(); else if (!c.length) $('[data-co-empty] a').focus();
   });
+
+  /* the free card or gift: the text box only for the card */
+  $$('input[name=bonus]', form).forEach(r => r.addEventListener('change', () => { const card = form.elements.bonus.value === 'card'; $('[data-co-bonus-card]').hidden = !card; $('[data-co-bonus-gift-note]').hidden = card; }));
+  $$('input[name=card_style]', form).forEach(r => r.addEventListener('change', render));
 
   /* delivery or pickup */
   const addr = $('[data-co-addr]');
@@ -112,6 +127,8 @@
       name: f.name.value, phone: f.phone.value, email: f.email.value, method: method(),
       city: f.city.value, street: f.street.value, recipient_name: f.recipient_name.value, recipient_phone: f.recipient_phone.value,
       date: f.date.value, notes: f.notes.value, website: f.website.value,
+      bonus: $('[data-co-bonus]').hidden ? null : f.bonus.value, bonus_card: f.bonus_card.value,
+      card_style: $('[data-co-style]').hidden ? 'printed' : f.card_style.value,
       items: cart().map(it => it.type === 'product'
         ? { type: 'product', id: it.id, size: it.size, qty: it.qty, card: it.card || '' }
         : { type: 'build', size: it.size, color: it.color, flower: it.flower, extras: it.extras, cardType: it.cardType, card: it.card || '', qty: it.qty })
