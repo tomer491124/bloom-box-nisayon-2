@@ -70,17 +70,6 @@
     catch (x) { showErr(err, errText(x)); }
     f.querySelector('button').disabled = false;
   });
-  $('[data-signup]').addEventListener('submit', async e => {
-    e.preventDefault(); const f = e.target, err = $('[data-signup-err]');
-    if (!f.email.value || f.password.value.length < 8) return showErr(err, 'צריך אימייל וסיסמה של 8 תווים לפחות.');
-    showErr(err, ''); f.querySelector('button').disabled = true;
-    try {
-      const j = await authCall('signup', { email: f.email.value.trim(), password: f.password.value });
-      if (j.access_token) { keep(stamp(j)); await start(); }
-      else { f.reset(); say('נשלח אליכם מייל אישור. לחצו על הקישור שבו, ואז היכנסו כאן.'); }
-    } catch (x) { showErr(err, errText(x)); }
-    f.querySelector('button').disabled = false;
-  });
   $('[data-logout]').addEventListener('click', async () => {
     const t = session && session.access_token;
     keep(null); show('login'); say('יצאתם מהחשבון.');
